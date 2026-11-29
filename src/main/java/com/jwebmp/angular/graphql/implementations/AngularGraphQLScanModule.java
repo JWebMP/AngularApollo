@@ -9,12 +9,9 @@ import java.util.Set;
  * {@code @NgGraphQL} annotated client services are discovered and their TypeScript
  * is generated.
  */
-public class AngularGraphQLScanModule implements IGuiceScanModuleInclusions<AngularGraphQLScanModule>
-{
+public class AngularGraphQLScanModule implements IGuiceScanModuleInclusions<AngularGraphQLScanModule> {
     @Override
-    public Set<String> includeModules()
-    {
+    public Set<String> includeModules() {
         return Set.of("com.jwebmp.angular.graphql");
     }
 }
-

@@ -19,8 +19,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Retention(RUNTIME)
 @Inherited
 @Repeatable(NgGraphQLVariables.class)
-public @interface NgGraphQLVariable
-{
+public @interface NgGraphQLVariable {
     /**
      * The variable name (without the leading {@code $}).
      *
@@ -35,4 +34,3 @@ public @interface NgGraphQLVariable
      */
     String value();
 }
-

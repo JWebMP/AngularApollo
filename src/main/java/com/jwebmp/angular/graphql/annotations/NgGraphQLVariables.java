@@ -11,8 +11,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgGraphQLVariables
-{
+public @interface NgGraphQLVariables {
     /**
      * The contained variables.
      *
@@ -20,4 +19,3 @@ public @interface NgGraphQLVariables
      */
     NgGraphQLVariable[] value();
 }
-

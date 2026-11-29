@@ -39,12 +39,10 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @NgImportReference(value = "OnDestroy", reference = "@angular/core")
 @NgImportReference(value = "Apollo, gql", reference = "apollo-angular")
 @NgImportReference(value = "Subscription", reference = "rxjs")
-
 @TsDependency(value = "apollo-angular", version = "^14.2.0")
 @TsDependency(value = "@apollo/client", version = "^4.2.3")
 @TsDependency(value = "graphql", version = "^16.9.0")
-public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends IComponent<J>
-{
+public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends IComponent<J> {
     // ── Annotation accessor ────────────────────────────────────────────
 
     /**
@@ -52,22 +50,19 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
      *
      * @return the annotation
      */
-    default NgGraphQL getAnnotation()
-    {
+    default NgGraphQL getAnnotation() {
         return getClass().getAnnotation(NgGraphQL.class);
     }
 
     @Override
-    default List<String> interfaces()
-    {
+    default List<String> interfaces() {
         List<String> out = IComponent.super.interfaces();
         out.add("OnDestroy");
         return out;
     }
 
     @Override
-    default List<String> decorators()
-    {
+    default List<String> decorators() {
         List<String> out = IComponent.super.decorators();
         NgGraphQL gq = getAnnotation();
         String providedIn = gq.singleton() ? "root" : "any";
@@ -78,8 +73,7 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
     // ── Fields ─────────────────────────────────────────────────────────
 
     @Override
-    default List<String> fields()
-    {
+    default List<String> fields() {
         List<String> fields = IComponent.super.fields();
         NgGraphQL gq = getAnnotation();
 
@@ -92,7 +86,8 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
         fields.add("private readonly destroyRef = inject(DestroyRef);");
 
         // Result signal
-        fields.add("readonly data: WritableSignal<" + signalType + "> = signal<" + signalType + ">(" + defaultVal + ");");
+        fields.add(
+                "readonly data: WritableSignal<" + signalType + "> = signal<" + signalType + ">(" + defaultVal + ");");
 
         // State signals
         fields.add("readonly loading: WritableSignal<boolean> = signal<boolean>(false);");
@@ -100,13 +95,13 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
         fields.add("readonly success: WritableSignal<boolean> = signal<boolean>(false);");
 
         // The GraphQL operation document
-        fields.add("private readonly document = gql`\n" + escapeTemplate(gq.operation().strip()) + "\n`;");
+        fields.add("private readonly document = gql`\n"
+                + escapeTemplate(gq.operation().strip()) + "\n`;");
 
         // Active subscription / query handle
         fields.add("private operationSubscription?: Subscription;");
 
-        if (gq.operationType() == NgGraphQL.OperationType.QUERY)
-        {
+        if (gq.operationType() == NgGraphQL.OperationType.QUERY) {
             fields.add("private queryRef?: any;");
             fields.add("private pollingIntervalMs = " + gq.pollingIntervalMs() + ";");
             fields.add("readonly polling: WritableSignal<boolean> = signal<boolean>(false);");
@@ -118,8 +113,7 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
     // ── Constructor body ───────────────────────────────────────────────
 
     @Override
-    default List<String> constructorBody()
-    {
+    default List<String> constructorBody() {
         List<String> body = IComponent.super.constructorBody();
         NgGraphQL gq = getAnnotation();
 
@@ -129,14 +123,11 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
                 });
                 """);
 
-        if (gq.fetchOnCreate())
-        {
-            switch (gq.operationType())
-            {
+        if (gq.fetchOnCreate()) {
+            switch (gq.operationType()) {
                 case QUERY -> body.add("this.execute();");
                 case SUBSCRIPTION -> body.add("this.subscribe();");
-                default ->
-                {
+                default -> {
                     // mutations never auto-execute
                 }
             }
@@ -148,8 +139,7 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
     // ── Methods ────────────────────────────────────────────────────────
 
     @Override
-    default List<String> methods()
-    {
+    default List<String> methods() {
         List<String> methods = IComponent.super.methods();
         NgGraphQL gq = getAnnotation();
 
@@ -159,10 +149,8 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
 
         methods.add(buildDefaultVariablesMethod());
 
-        switch (gq.operationType())
-        {
-            case QUERY ->
-            {
+        switch (gq.operationType()) {
+            case QUERY -> {
                 methods.add(buildQueryExecuteMethod(gq, signalType));
                 methods.add(buildRefetchMethod());
                 methods.add(buildStartPollingMethod());
@@ -181,55 +169,52 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
 
     // ── Private builder helpers ────────────────────────────────────────
 
-    private String resolveResponseTypeName()
-    {
+    private String resolveResponseTypeName() {
         NgGraphQL gq = getAnnotation();
         Class<? extends INgDataType> responseType = gq.responseType();
-        if (responseType == INgDataType.class)
-        {
+        if (responseType == INgDataType.class) {
             return "any";
         }
         return getTsFilename(responseType);
     }
 
-    private String buildDefaultVariablesMethod()
-    {
+    private String buildDefaultVariablesMethod() {
         NgGraphQLVariable[] vars = getClass().getAnnotationsByType(NgGraphQLVariable.class);
         StringBuilder sb = new StringBuilder();
         sb.append("private mergeVariables(variables?: Record<string, any>): Record<string, any> {\n");
-        if (vars.length > 0)
-        {
+        if (vars.length > 0) {
             sb.append("    const defaults: Record<string, any> = {\n");
-            for (NgGraphQLVariable v : vars)
-            {
-                sb.append("        '").append(escapeTs(v.name())).append("': ").append(v.value()).append(",\n");
+            for (NgGraphQLVariable v : vars) {
+                sb.append("        '")
+                        .append(escapeTs(v.name()))
+                        .append("': ")
+                        .append(v.value())
+                        .append(",\n");
             }
             sb.append("    };\n");
             sb.append("    return { ...defaults, ...(variables ?? {}) };\n");
-        }
-        else
-        {
+        } else {
             sb.append("    return variables ?? {};\n");
         }
         sb.append("}");
         return sb.toString();
     }
 
-    private String buildQueryExecuteMethod(NgGraphQL gq, String signalType)
-    {
+    private String buildQueryExecuteMethod(NgGraphQL gq, String signalType) {
         StringBuilder sb = new StringBuilder();
         sb.append("execute(variables?: Record<string, any>): void {\n");
         sb.append("    this.loading.set(true);\n");
         sb.append("    this.error.set(undefined);\n");
         sb.append("    this.success.set(false);\n\n");
         sb.append("    this.operationSubscription?.unsubscribe();\n");
-        sb.append("    this.queryRef = this.apollo.watchQuery<").append(signalType).append(">({\n");
+        sb.append("    this.queryRef = this.apollo.watchQuery<")
+                .append(signalType)
+                .append(">({\n");
         sb.append("        query: this.document,\n");
         sb.append("        variables: this.mergeVariables(variables),\n");
         sb.append("        fetchPolicy: '").append(gq.fetchPolicy().policy()).append("',\n");
         sb.append("        errorPolicy: '").append(gq.errorPolicy().policy()).append("',\n");
-        if (gq.pollingEnabled())
-        {
+        if (gq.pollingEnabled()) {
             sb.append("        pollInterval: this.pollingIntervalMs,\n");
         }
         sb.append("    });\n\n");
@@ -242,16 +227,14 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
         sb.append("            console.error('[GraphQL] Query error:', err);\n");
         sb.append("        }\n");
         sb.append("    });\n");
-        if (gq.pollingEnabled())
-        {
+        if (gq.pollingEnabled()) {
             sb.append("    this.polling.set(true);\n");
         }
         sb.append("}");
         return sb.toString();
     }
 
-    private String buildRefetchMethod()
-    {
+    private String buildRefetchMethod() {
         return """
                 refetch(variables?: Record<string, any>): void {
                     if (this.queryRef) {
@@ -262,8 +245,7 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
                 }""";
     }
 
-    private String buildStartPollingMethod()
-    {
+    private String buildStartPollingMethod() {
         return """
                 startPolling(intervalMs?: number): void {
                     if (intervalMs !== undefined) {
@@ -276,8 +258,7 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
                 }""";
     }
 
-    private String buildStopPollingMethod()
-    {
+    private String buildStopPollingMethod() {
         return """
                 stopPolling(): void {
                     if (this.queryRef) {
@@ -287,15 +268,16 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
                 }""";
     }
 
-    private String buildMutateMethod(NgGraphQL gq, String signalType)
-    {
+    private String buildMutateMethod(NgGraphQL gq, String signalType) {
         StringBuilder sb = new StringBuilder();
         sb.append("mutate(variables?: Record<string, any>): void {\n");
         sb.append("    this.loading.set(true);\n");
         sb.append("    this.error.set(undefined);\n");
         sb.append("    this.success.set(false);\n\n");
         sb.append("    this.operationSubscription?.unsubscribe();\n");
-        sb.append("    this.operationSubscription = this.apollo.mutate<").append(signalType).append(">({\n");
+        sb.append("    this.operationSubscription = this.apollo.mutate<")
+                .append(signalType)
+                .append(">({\n");
         sb.append("        mutation: this.document,\n");
         sb.append("        variables: this.mergeVariables(variables),\n");
         sb.append("        errorPolicy: '").append(gq.errorPolicy().policy()).append("',\n");
@@ -312,15 +294,16 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
         return sb.toString();
     }
 
-    private String buildSubscribeMethod(NgGraphQL gq, String signalType)
-    {
+    private String buildSubscribeMethod(NgGraphQL gq, String signalType) {
         StringBuilder sb = new StringBuilder();
         sb.append("subscribe(variables?: Record<string, any>): void {\n");
         sb.append("    this.loading.set(true);\n");
         sb.append("    this.error.set(undefined);\n");
         sb.append("    this.success.set(false);\n\n");
         sb.append("    this.operationSubscription?.unsubscribe();\n");
-        sb.append("    this.operationSubscription = this.apollo.subscribe<").append(signalType).append(">({\n");
+        sb.append("    this.operationSubscription = this.apollo.subscribe<")
+                .append(signalType)
+                .append(">({\n");
         sb.append("        query: this.document,\n");
         sb.append("        variables: this.mergeVariables(variables),\n");
         sb.append("        errorPolicy: '").append(gq.errorPolicy().policy()).append("',\n");
@@ -337,8 +320,7 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
         return sb.toString();
     }
 
-    private String buildHandleResultMethod(NgGraphQL gq, String signalType)
-    {
+    private String buildHandleResultMethod(NgGraphQL gq, String signalType) {
         StringBuilder sb = new StringBuilder();
         sb.append("private handleResult(result: any): void {\n");
         sb.append("    this.error.set(result?.error);\n");
@@ -349,8 +331,7 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
         return sb.toString();
     }
 
-    private String buildResetMethod(NgGraphQL gq)
-    {
+    private String buildResetMethod(NgGraphQL gq) {
         String defaultVal = gq.responseArray() ? "[] as any" : "undefined";
         StringBuilder sb = new StringBuilder();
         sb.append("reset(): void {\n");
@@ -360,8 +341,7 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
         sb.append("    this.loading.set(false);\n");
         sb.append("    this.error.set(undefined);\n");
         sb.append("    this.success.set(false);\n");
-        if (gq.operationType() == NgGraphQL.OperationType.QUERY)
-        {
+        if (gq.operationType() == NgGraphQL.OperationType.QUERY) {
             sb.append("    this.queryRef = undefined;\n");
             sb.append("    this.polling.set(false);\n");
         }
@@ -369,8 +349,7 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
         return sb.toString();
     }
 
-    private String buildNgOnDestroyMethod()
-    {
+    private String buildNgOnDestroyMethod() {
         return """
                 ngOnDestroy(): void {
                     this.operationSubscription?.unsubscribe();
@@ -382,31 +361,28 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
     /**
      * Escapes a string for safe inclusion in a TypeScript single-quoted string literal.
      */
-    private String escapeTs(String value)
-    {
+    private String escapeTs(String value) {
         return value.replace("\\", "\\\\").replace("'", "\\'");
     }
 
     /**
      * Escapes a string for safe inclusion in a TypeScript template literal (gql`...`).
      */
-    private String escapeTemplate(String value)
-    {
+    private String escapeTemplate(String value) {
         return value.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${");
     }
 
     // ── Import resolution ──────────────────────────────────────────────
 
     @Override
-    default List<NgImportReference> getAllImportAnnotations()
-    {
+    default List<NgImportReference> getAllImportAnnotations() {
         List<NgImportReference> out = IComponent.super.getAllImportAnnotations();
         NgGraphQL gq = getAnnotation();
 
-        if (gq.responseType() != INgDataType.class)
-        {
+        if (gq.responseType() != INgDataType.class) {
             @SuppressWarnings("unchecked")
-            Class<? extends IComponent<?>> responseClass = (Class<? extends IComponent<?>>) (Class<?>) gq.responseType();
+            Class<? extends IComponent<?>> responseClass =
+                    (Class<? extends IComponent<?>>) (Class<?>) gq.responseType();
             NgComponentReference ref = AnnotationUtils.getNgComponentReference(responseClass);
             out.addAll(putRelativeLinkInMap(getClass(), ref));
         }
@@ -415,10 +391,8 @@ public interface INgGraphQLClient<J extends INgGraphQLClient<J>> extends ICompon
     }
 
     @Override
-    default String renderOnDestroyMethod()
-    {
+    default String renderOnDestroyMethod() {
         // ngOnDestroy is rendered via the methods() list – suppress the default rendering
         return "";
     }
 }
-

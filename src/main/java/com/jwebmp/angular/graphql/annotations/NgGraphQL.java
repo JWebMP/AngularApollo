@@ -29,8 +29,7 @@ import static java.lang.annotation.RetentionPolicy.*;
 @Target({TYPE})
 @Retention(RUNTIME)
 @Inherited
-public @interface NgGraphQL
-{
+public @interface NgGraphQL {
     /**
      * A friendly name for this client service – used as the base for the generated
      * TypeScript class name when not derived from the Java class name.
@@ -135,8 +134,7 @@ public @interface NgGraphQL
     /**
      * The GraphQL operation type.
      */
-    enum OperationType
-    {
+    enum OperationType {
         /**
          * A read-only query operation – generates {@code execute()} / {@code refetch()}.
          */
@@ -154,8 +152,7 @@ public @interface NgGraphQL
     /**
      * Apollo fetch policy enum. Maps directly to apollo-client fetch policy strings.
      */
-    enum FetchPolicy
-    {
+    enum FetchPolicy {
         CACHE_FIRST("cache-first"),
         CACHE_AND_NETWORK("cache-and-network"),
         NETWORK_ONLY("network-only"),
@@ -165,8 +162,7 @@ public @interface NgGraphQL
 
         private final String policy;
 
-        FetchPolicy(String policy)
-        {
+        FetchPolicy(String policy) {
             this.policy = policy;
         }
 
@@ -175,8 +171,7 @@ public @interface NgGraphQL
          *
          * @return the policy string
          */
-        public String policy()
-        {
+        public String policy() {
             return policy;
         }
     }
@@ -184,16 +179,14 @@ public @interface NgGraphQL
     /**
      * Apollo error policy enum. Maps directly to apollo-client error policy strings.
      */
-    enum ErrorPolicy
-    {
+    enum ErrorPolicy {
         NONE("none"),
         IGNORE("ignore"),
         ALL("all");
 
         private final String policy;
 
-        ErrorPolicy(String policy)
-        {
+        ErrorPolicy(String policy) {
             this.policy = policy;
         }
 
@@ -202,10 +195,8 @@ public @interface NgGraphQL
          *
          * @return the policy string
          */
-        public String policy()
-        {
+        public String policy() {
             return policy;
         }
     }
 }
-
