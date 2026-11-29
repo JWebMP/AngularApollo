@@ -5,7 +5,7 @@ import com.guicedee.client.services.config.IGuiceScanModuleInclusions;
 import java.util.Set;
 
 /**
- * Registers the angular-graphql module for GuicedEE classpath scanning so that the
+ * Registers the angular-graphql module for Guiced classpath scanning so that the
  * {@code @NgGraphQL} annotated client services are discovered and their TypeScript
  * is generated.
  */

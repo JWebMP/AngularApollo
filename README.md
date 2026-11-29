@@ -55,7 +55,7 @@ The plugin declares the Apollo dependencies automatically via `@TsDependency`:
 - **Fetch & error policies** — Configure Apollo `FetchPolicy` and `ErrorPolicy` per operation
 - **Typed responses** — Bind a `responseType` (`INgDataType`) and `responseArray` for typed signal results
 - **Automatic cleanup** — Generated `ngOnDestroy` and `DestroyRef` registration unsubscribe on teardown
-- **JPMS modular** — Registers itself for GuicedEE scanning; new client classes need no extra registration
+- **JPMS modular** — Registers itself for Guiced scanning; new client classes need no extra registration
 
 ## 🚀 Quick Start
 
@@ -245,7 +245,7 @@ module com.jwebmp.angular.graphql {
 }
 ```
 
-The plugin registers `com.jwebmp.angular.graphql` for GuicedEE classpath scanning via
+The plugin registers `com.jwebmp.angular.graphql` for Guiced classpath scanning via
 `AngularGraphQLScanModule`. Client classes only need to live in a scanned module — no per-client registration.
 
 ### Key Classes
