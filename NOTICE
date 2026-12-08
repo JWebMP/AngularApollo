@@ -1,0 +1,12 @@
+JWebMP angular-graphql
+Copyright (c) JWebMP contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin declares the following third-party libraries as npm dependencies. They are
+downloaded by the application build and are not redistributed in this artifact; each remains
+under its own licence.
+
+  @apollo/client - MIT - https://www.apollographql.com/docs/react/
+  apollo-angular - MIT - https://www.apollo-angular.com/
+  graphql - MIT - https://github.com/graphql/graphql-js
